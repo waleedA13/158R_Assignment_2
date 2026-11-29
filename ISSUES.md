@@ -494,7 +494,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 **Context & Scope:** A short table and discussion: our numbers vs. the literature, and why they differ (data split, subset, metric definition).
 **Acceptance Criteria:**
 - [x] Comparison table, with caveats on comparability
-- [ ] Added to `workbook.ipynb` Section 5 (not met: workbook.ipynb does not exist until I-16; the section is in `notebooks/04_eval.ipynb` and `docs/related_work.md`)
+- [x] Added to `workbook.ipynb` Section 5 (moved there in I-16, as Section 5.4)
 **Dependencies:** I-12, I-14
 
 **Agent prompt** (paste into your coding agent):
@@ -514,14 +514,14 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-16 · Assemble and narrate `workbook.ipynb`
-**Labels:** `type:writing` `area:notebook` `P0` `status:blocked` `owner:agent-ok` `Order 7` `Waleed`
+**Labels:** `type:writing` `area:notebook` `P0` `status:review` `owner:agent-ok` `Order 7` `Waleed`
 **Context & Scope:** Merge the draft notebooks into a single `workbook.ipynb` with 5 top-level headings matching the spec sections, in an obvious order. Inline any `src/` code graders need to see. Markdown before and after each code block.
 **Acceptance Criteria:**
-- [ ] Headings exactly: 1 Predictive Task · 2 EDA · 3 Modeling · 4 Evaluation · 5 Related Work
-- [ ] Runs top-to-bottom on a fresh kernel with no errors
-- [ ] No leftover debug cells, giant raw outputs or warnings spam
-- [ ] Every number planned for the slides appears in it
-- [ ] Notebook frozen by the internal milestone date (HANDOFF §0)
+- [x] Headings exactly: 1 Predictive Task · 2 EDA · 3 Modeling · 4 Evaluation · 5 Related Work
+- [x] Runs top-to-bottom on a fresh kernel with no errors
+- [x] No leftover debug cells, giant raw outputs or warnings spam
+- [ ] Every number planned for the slides appears in it (slides not written yet; check after I-19)
+- [ ] Notebook frozen by the internal milestone date (HANDOFF §0) (not met: the milestone was Fri 11-27, assembled Sun 11-29)
 **Dependencies:** I-05 to I-15 (p2/p1 items may be dropped if late; note it in HANDOFF)
 
 **Agent prompt** (paste into your coding agent):
