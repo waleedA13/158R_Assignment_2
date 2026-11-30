@@ -72,34 +72,34 @@ Aditya can start I-14 (related work) and I-05 (task framing) right after I-03 is
 
 | Order | ID | Title | Pri | Owner type | Depends on | Status |
 |---|---|---|---|---|---|---|
-| 1 | I-01 | Scaffold repo layout, deps, .gitignore | P0 | agent-ok | none | ready |
-| 1 | I-02 | Add assignment spec to `docs/` | P1 | agent-ok | none | ready |
-| 1 | I-03 | Decide dataset, predictive task, metric | P0 | human | none | ready |
-| 2 | I-04 | Shared data loader + fixed split in `src/data.py` | P0 | agent-ok | I-01, I-03 | blocked |
-| 2 | I-05 | Write Section 1: predictive task framing | P0 | agent-ok | I-03 | blocked |
-| 3 | I-06 | EDA: dataset context, stats tables, plots | P0 | agent-ok | I-04 | blocked |
-| 3 | I-07 | Document preprocessing pipeline | P0 | agent-ok | I-04 | blocked |
-| 3 | I-08 | Implement trivial baselines | P0 | agent-ok | I-04 | blocked |
-| 4 | I-09 | Implement course-model baseline | P0 | agent-ok | I-08 | blocked |
-| 5 | I-10 | Implement main model + features | P1 | agent-ok | I-09 | blocked |
-| 6 | I-11 | Tune hyperparameters on validation set | P1 | agent-ok | I-10 | blocked |
-| 5 | I-12 | Evaluation harness + results table on test | P0 | agent-ok | I-08, I-09 | blocked |
-| 6 | I-13 | Result plots, error analysis, metric justification | P0 | agent-ok | I-12 | blocked |
-| 2 | I-14 | Related-work research notes with citations | P0 | agent-ok | I-03 | blocked |
-| 6 | I-15 | Compare our results to reported results | P0 | agent-ok | I-12, I-14 | blocked |
-| 7 | I-16 | Assemble and narrate `workbook.ipynb` | P0 | agent-ok | I-05 to I-15 | blocked |
-| 8 | I-17 | Execute + export `workbook.html` | P0 | agent-ok | I-16 | blocked |
+| 1 | I-01 | Scaffold repo layout, deps, .gitignore | P0 | agent-ok | none | done |
+| 1 | I-02 | Add assignment spec to `docs/` | P1 | agent-ok | none | done |
+| 1 | I-03 | Decide dataset, predictive task, metric | P0 | human | none | done |
+| 2 | I-04 | Shared data loader + fixed split in `src/data.py` | P0 | agent-ok | I-01, I-03 | done |
+| 2 | I-05 | Write Section 1: predictive task framing | P0 | agent-ok | I-03 | done |
+| 3 | I-06 | EDA: dataset context, stats tables, plots | P0 | agent-ok | I-04 | done |
+| 3 | I-07 | Document preprocessing pipeline | P0 | agent-ok | I-04 | done |
+| 3 | I-08 | Implement trivial baselines | P0 | agent-ok | I-04 | done |
+| 4 | I-09 | Implement course-model baseline | P0 | agent-ok | I-08 | done |
+| 5 | I-10 | Implement main model + features | P1 | agent-ok | I-09 | done |
+| 6 | I-11 | Tune hyperparameters on validation set | P1 | agent-ok | I-10 | done |
+| 5 | I-12 | Evaluation harness + results table on test | P0 | agent-ok | I-08, I-09 | done |
+| 6 | I-13 | Result plots, error analysis, metric justification | P0 | agent-ok | I-12 | done |
+| 2 | I-14 | Related-work research notes with citations | P0 | agent-ok | I-03 | done |
+| 6 | I-15 | Compare our results to reported results | P0 | agent-ok | I-12, I-14 | done |
+| 7 | I-16 | Assemble and narrate `workbook.ipynb` | P0 | agent-ok | I-05 to I-15 | done |
+| 8 | I-17 | Execute + export `workbook.html` | P0 | agent-ok | I-16 | review |
 | 2 | I-18 | Local submission checker script | P1 | agent-ok | I-01 | ready |
-| 3 | I-19 | Build slide deck (human-written wording) | P0 | human | I-05 (start), I-17 (final numbers) | blocked |
+| 3 | I-19 | Build slide deck (human-written wording) | P0 | human | I-05 (start), I-17 (final numbers) | ready |
 | 9 | I-20 | Record and edit ~20-min MP4 video | P0 | human | I-17, I-19 | blocked |
 | 10 | I-21 | Upload video, write `video_url.txt`, submit | P0 | human | I-17, I-18, I-20 | blocked |
 | 11 | I-22 | Complete peer grading (each member) | P0 | human | I-21 + instructor release | blocked |
-| 2 | I-23 | Set up CI pipeline (format, lint, audit, tests) | P0 | agent-ok | I-01 | review |
+| 2 | I-23 | Set up CI pipeline (format, lint, audit, tests) | P0 | agent-ok | I-01 | done |
 
 ---
 
 ### I-01 · Scaffold repo layout, deps, .gitignore
-**Labels:** `type:setup` `area:infra` `P0` `status:ready` `owner:agent-ok` `Order 1` `Waleed`
+**Labels:** `type:setup` `area:infra` `P0` `status:done` `owner:agent-ok` `Order 1` `Waleed`
 **Context & Scope:** Repo has only `README.md`. Create the layout in HANDOFF.md §2: `src/`, `notebooks/`, `scripts/`, `docs/`, `slides/`, `data/` (gitignored). Add `requirements.txt` (pandas, numpy, scikit-learn, matplotlib, jupyter, nbconvert; pin versions).  `AGENTS.md` already exists (shared agent instructions); leave it. Expand `README.md` with a one-paragraph description + setup command.
 **Acceptance Criteria:**
 - [x] `pip install -r requirements.txt` succeeds in a fresh venv (Python 3.12)
@@ -131,7 +131,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-02 · Add assignment spec to `docs/`
-**Labels:** `type:setup` `area:infra` `P1` `status:ready` `owner:agent-ok` `Order 1` `Waleed`
+**Labels:** `type:setup` `area:infra` `P1` `status:done` `owner:agent-ok` `Order 1` `Waleed`
 **Context & Scope:** The spec lives outside the repo (`../Assignment 2/158 _ 258 2026 Assignment 2.pdf`). Copy to `docs/spec.pdf` and add `docs/requirements.md` with the 5 sections and their bullets so agents can read it as text.
 **Acceptance Criteria:**
 - [x] `docs/spec.pdf` committed
@@ -159,7 +159,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-03 · Decide dataset, predictive task, metric
-**Labels:** `type:decision` `area:s1-task` `P0` `status:ready` `owner:human` `Order 1` `Waleed`
+**Labels:** `type:decision` `area:s1-task` `P0` `status:done` `owner:human` `Order 1` `Waleed`
 **Context & Scope:** Nothing is chosen. Pick a dataset (e.g. from cseweb.ucsd.edu/~jmcauley/datasets.html or the Assignment 1 data) and a task relevant to course content (rating prediction, read/purchase prediction, classification from text, etc.). Record it in `docs/decision.md`. Agents may draft 2 or 3 candidate options with pros/cons; humans choose.
 **Acceptance Criteria:**
 - [x] `docs/decision.md` states: dataset + source URL + size, task (inputs → output), primary metric + secondary metric, ≥2 planned baselines (≥1 from course), at least one course model
@@ -192,7 +192,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-04 · Shared data loader + fixed split in `src/data.py`
-**Labels:** `type:data` `area:s2-eda` `P0` `status:blocked` `owner:agent-ok` `Order 2` `Waleed`
+**Labels:** `type:data` `area:s2-eda` `P0` `status:done` `owner:agent-ok` `Order 2` `Waleed`
 **Context & Scope:** Implement `load()` and `split(seed=158)` → train/valid/test. Document how to download raw data into `data/raw/` (the data itself is not committed). This is the one split everyone uses.
 **Acceptance Criteria:**
 - [x] `from src.data import load, split` works from repo root and from `notebooks/`
@@ -227,7 +227,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-05 · Write Section 1: predictive task framing
-**Labels:** `type:writing` `area:s1-task` `P0` `status:blocked` `owner:agent-ok` `Order 2` `Aditya`
+**Labels:** `type:writing` `area:s1-task` `P0` `status:done` `owner:agent-ok` `Order 2` `Aditya`
 **Context & Scope:** `notebooks/01_task.ipynb`, markdown only: the task, how it's evaluated, which baselines, how prediction validity is assessed (held-out test, sanity checks, significance or variance across seeds).
 **Acceptance Criteria:**
 - [x] Covers all 3 spec bullets for Section 1 explicitly, under headings
@@ -256,7 +256,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-06 · EDA: dataset context, stats tables, plots
-**Labels:** `type:data` `area:s2-eda` `P0` `status:blocked` `owner:agent-ok` `Order 3` `Waleed`
+**Labels:** `type:data` `area:s2-eda` `P0` `status:done` `owner:agent-ok` `Order 3` `Waleed`
 **Context & Scope:** `notebooks/02_eda.ipynb`. Where the data came from, its purpose and how it was collected; summary stats; distributions of target and key features; sparsity/long-tail plots where relevant.
 **Acceptance Criteria:**
 - [x] Context paragraph with source citation
@@ -284,7 +284,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-07 · Document preprocessing pipeline
-**Labels:** `type:data` `area:s2-eda` `P0` `status:blocked` `owner:agent-ok` `Order 3` `Waleed`
+**Labels:** `type:data` `area:s2-eda` `P0` `status:done` `owner:agent-ok` `Order 3` `Waleed`
 **Context & Scope:** Filtering, cleaning, feature construction and encoding, in `src/data.py` with an explanation in `notebooks/02_eda.ipynb`. Note what was already preprocessed by the dataset authors.
 **Acceptance Criteria:**
 - [x] Every transformation listed, with its rationale
@@ -310,7 +310,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-08 · Implement trivial baselines
-**Labels:** `type:model` `area:s3-modeling` `P0` `status:blocked` `owner:agent-ok` `Order 3` `Aditya`
+**Labels:** `type:model` `area:s3-modeling` `P0` `status:done` `owner:agent-ok` `Order 3` `Aditya`
 **Context & Scope:** `src/models.py` + `notebooks/03_models.ipynb`. E.g. global mean / majority class / popularity. Common `fit(train)` / `predict(X)` interface.
 **Acceptance Criteria:**
 - [x] ≥1 trivial baseline implemented and scored on validation via `src/metrics.py`
@@ -335,7 +335,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-09 · Implement course-model baseline
-**Labels:** `type:model` `area:s3-modeling` `P0` `status:blocked` `owner:agent-ok` `Order 4` `Aditya`
+**Labels:** `type:model` `area:s3-modeling` `P0` `status:done` `owner:agent-ok` `Order 4` `Aditya`
 **Context & Scope:** A model taught in the course that fits the task (e.g. linear/logistic regression on features, latent factor model with biases, Jaccard/similarity-based recommender). Required by the spec even if the main model comes from elsewhere.
 **Acceptance Criteria:**
 - [x] Model implemented with the shared interface; validation score reported
@@ -361,7 +361,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-10 · Implement main model + features
-**Labels:** `type:model` `area:s3-modeling` `P1` `status:blocked` `owner:agent-ok` `Order 5` `Aditya`
+**Labels:** `type:model` `area:s3-modeling` `P1` `status:done` `owner:agent-ok` `Order 5` `Aditya`
 **Context & Scope:** The improved model (richer features, a combined model, or one from another class). Explain the architectural choices.
 **Acceptance Criteria:**
 - [x] Implemented in `src/models.py`, demonstrated in `notebooks/03_models.ipynb`
@@ -387,7 +387,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-11 · Tune hyperparameters on validation set
-**Labels:** `type:model` `area:s3-modeling` `P1` `status:blocked` `owner:agent-ok` `Order 6` `Aditya`
+**Labels:** `type:model` `area:s3-modeling` `P1` `status:done` `owner:agent-ok` `Order 6` `Aditya`
 **Context & Scope:** Grid or small search over key hyperparameters (regularization, latent dimension, etc.) using validation only.
 **Acceptance Criteria:**
 - [x] Table or plot of validation metric vs. hyperparameter
@@ -412,7 +412,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-12 · Evaluation harness + results table on test
-**Labels:** `type:eval` `area:s4-eval` `P0` `status:blocked` `owner:agent-ok` `Order 5` `Aditya`
+**Labels:** `type:eval` `area:s4-eval` `P0` `status:done` `owner:agent-ok` `Order 5` `Aditya`
 **Context & Scope:** `src/metrics.py` + `notebooks/04_eval.ipynb`. Score every model (I-08 to I-11) on the held-out test set once.
 **Acceptance Criteria:**
 - [x] One results table: every model × primary + secondary metric
@@ -439,7 +439,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-13 · Result plots, error analysis, metric justification
-**Labels:** `type:eval` `area:s4-eval` `P0` `status:blocked` `owner:agent-ok` `Order 6` `Aditya`
+**Labels:** `type:eval` `area:s4-eval` `P0` `status:done` `owner:agent-ok` `Order 6` `Aditya`
 **Context & Scope:** Explain why the chosen metrics fit better than alternatives; show where the model fails (by segment, by sparsity, etc.); explain any negative results.
 **Acceptance Criteria:**
 - [x] Paragraph justifying metrics vs. ≥1 alternative
@@ -464,7 +464,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-14 · Related-work research notes with citations
-**Labels:** `type:research` `area:s5-related` `P0` `status:blocked` `owner:agent-ok` `Order 2` `Aditya`
+**Labels:** `type:research` `area:s5-related` `P0` `status:done` `owner:agent-ok` `Order 2` `Aditya`
 **Context & Scope:** `docs/related_work.md`. How this dataset (or similar ones) has been used; how prior work approached the task; the numbers they reported. Real, verifiable sources only.
 **Acceptance Criteria:**
 - [x] ≥3 sources with working links
@@ -490,7 +490,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-15 · Compare our results to reported results
-**Labels:** `type:research` `area:s5-related` `P0` `status:blocked` `owner:agent-ok` `Order 6` `Aditya`
+**Labels:** `type:research` `area:s5-related` `P0` `status:done` `owner:agent-ok` `Order 6` `Aditya`
 **Context & Scope:** A short table and discussion: our numbers vs. the literature, and why they differ (data split, subset, metric definition).
 **Acceptance Criteria:**
 - [x] Comparison table, with caveats on comparability
@@ -514,7 +514,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-16 · Assemble and narrate `workbook.ipynb`
-**Labels:** `type:writing` `area:notebook` `P0` `status:review` `owner:agent-ok` `Order 7` `Waleed`
+**Labels:** `type:writing` `area:notebook` `P0` `status:done` `owner:agent-ok` `Order 7` `Waleed`
 **Context & Scope:** Merge the draft notebooks into a single `workbook.ipynb` with 5 top-level headings matching the spec sections, in an obvious order. Inline any `src/` code graders need to see. Markdown before and after each code block.
 **Acceptance Criteria:**
 - [x] Headings exactly: 1 Predictive Task · 2 EDA · 3 Modeling · 4 Evaluation · 5 Related Work
@@ -543,11 +543,11 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-17 · Execute + export `workbook.html`
-**Labels:** `type:submission` `area:notebook` `P0` `status:blocked` `owner:agent-ok` `Order 8` `Waleed`
+**Labels:** `type:submission` `area:notebook` `P0` `status:review` `owner:agent-ok` `Order 8` `Waleed`
 **Context & Scope:** `scripts/export.sh`: execute, then `jupyter nbconvert --to html workbook.ipynb`.
 **Acceptance Criteria:**
-- [ ] `workbook.html` starts with `<!DOCTYPE html>`
-- [ ] Opens in a browser with all plots visible
+- [x] `workbook.html` starts with `<!DOCTYPE html>`
+- [x] Opens in a browser with all plots visible
 - [ ] Committed to `main`
 **Dependencies:** I-16
 
@@ -593,7 +593,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-19 · Build slide deck (human-written wording)
-**Labels:** `type:presentation` `area:video` `P0` `status:ready` `owner:human` `Order 3` `Aditya`
+**Labels:** `type:presentation` `area:video` `P0` `status:ready` `owner:human` `Order 3` `Waleed` `Aditya`
 **Context & Scope:** **Owner: Aditya** builds the deck (template, layout, S3 to S5 slides). Waleed writes the slide text for the intro, S1 and S2, which he presents. Slides for the 5 sections, planned to switch to code walkthroughs of `workbook.html`. Agents may make charts or check numbers against the notebook; humans write all slide text. The rubric gives 1/5 to presentations that look auto-generated.
 **Acceptance Criteria:**
 - [ ] Template ready Thu 11-26 (Aditya); intro, S1, S2 text from Waleed Thu 11-26; S3, S4, S5 drafted Fri 11-27 (Aditya)
@@ -697,7 +697,7 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-23 · Set up CI pipeline (format, lint, audit, tests)
-**Labels:** `type:setup` `area:infra` `P0` `status:review` `owner:agent-ok` `Order 2` `Waleed`
+**Labels:** `type:setup` `area:infra` `P0` `status:done` `owner:agent-ok` `Order 2` `Waleed`
 **Context & Scope:** `.github/workflows/ci.yml` runs 6 stages in order, each only if the previous passed: 1 `ruff format --check`, 2 `ruff check`, 3 `pip-audit -r requirements-dev.txt`, 4 `pytest tests/unit` (+ coverage, informational), 5 `pytest tests/integration` + `nbmake` on `notebooks/`, 6 `pytest tests/e2e` (executes `workbook.ipynb` on `tests/fixtures` and checks the exported HTML). Python 3.12. `scripts/check.sh` runs the same stages locally. `.github/dependabot.yml` opens weekly dependency update PRs. No browser tests: there is no web app.
 **Acceptance Criteria:**
 - [x] `ci.yml` with the 6 stages chained via `needs`
