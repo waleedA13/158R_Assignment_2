@@ -3,7 +3,7 @@
 > Single source of truth for every collaborator and every AI agent. Read this first; update it last (see §6).
 > Issue details live in [`ISSUES.md`](ISSUES.md).
 
-_Last updated: 2026-11-22 (setup complete, ready to start issues) · Repo state: `main` at `6fd0ae0`; planning files and scripts only, no project code yet._
+_Last updated: 2026-11-30 (I-17 export in review) · Repo state: `main` at `f2e45cf` (I-16 merged); `workbook.ipynb` and `workbook.html` on `i17-export`._
 
 ---
 
@@ -110,14 +110,15 @@ python scripts/check_submission.py      # local autograder (after I-18)
 
 | State | Issues |
 |---|---|
-| ✅ Done | I-00 planning: label system, 22 GitHub issues (#23 to #44) with agent prompts, milestones, day-by-day plan, AGENTS.md. |
-| 🔄 In progress | none |
-| 🟢 Ready now | **I-01** scaffold (#23) · **I-02** spec (#24) · **I-03** choose dataset + task (#25, **top priority, blocks most work**) · **I-18** submission checker (#40, after I-01) |
-| ⚠️ Waiting | Aditya to accept the GitHub invite, then Waleed runs `scripts/assign_aditya.py` |
-| ⏳ Next after I-03 | I-04 loader/split → then I-05, I-06/07, I-08, I-14 can run **in parallel** |
-| 🧱 Critical path | I-03 → I-04 → I-08 → I-09/I-10 → I-12 → I-16 → I-17 → I-19 → I-20 → I-21 |
+| ✅ Done | I-01 to I-16, I-23 |
+| 🔄 In review | **I-17** export `workbook.html` (Aditya reviews) |
+| 🟢 Ready now | **I-19** slides (#41, Aditya and Waleed) · **I-18** submission checker (#40, Waleed) |
+| ⏳ Blocked | I-20 video (on I-17, I-19) · I-21 upload and submit (on I-17, I-18, I-20) · I-22 peer grading (on I-21) |
+| 🧱 Critical path | I-17 → I-19 → I-20 → I-21 |
 
 ## 5. Session Log & Open Notes (append newest on top)
+
+- **2026-11-30 · agent (I-17):** On `i17-export`, test-first (failing tests committed alone as `3667aaa`). New `scripts/export.sh`: executes a notebook in place on a fresh kernel (default `workbook.ipynb`, `DATA_DIR=data/raw`), then `jupyter nbconvert --to html` next to it; it stops at the first error, so a failing cell leaves no HTML. `workbook.html` (1.0 MB, starts with `<!DOCTYPE html>`, 8 plots) is committed from one full-data run (2654 s). Opened in a browser: all 8 images load and the five section headings show. **Aditya's four review notes on #66 are fixed here:** (1) 1.4 now says the course model lands next to the published 0.61 and the main model above 0.719. (2) 3.5 no longer prints `matches models.BEST_PARAMS: False`; it prints `LatentFactorFit grid best matches models.BEST_PARAMS: True` and a second line with the logistic regression grid best (C=10, balanced, 0.6189), the stored setting (C=0.01, balanced, 0.6188) and the gap (0.0001). (3) 3.6 cites our own cross-machine evidence from I-09 (0.2880 against 0.2874, same pinned versions) instead of a general claim. (4) The 2.3 table counts the dropped fields with `len(data.POST_RENTAL)`. All validation and test numbers match the I-16 run; only training seconds changed, so the 3.4 text now says K=4 takes about five times as long as K=0 (305.8 s against 57.0 s in this run). After the run, that one markdown fix was made and the HTML regenerated from the executed notebook with `jupyter nbconvert --to html workbook.ipynb` (no re-execution). New tests: `export.sh` on a two-cell notebook (writes HTML; fails and writes none on a cell error), the committed HTML contains every printed line of the committed notebook, and one check per review note. `bash scripts/check.sh` passes; the committed-HTML e2e test now runs instead of skipping. Not met: "committed to `main`" waits for the merge. Next: Aditya reviews the PR; after merge, I-19 takes final numbers from `workbook.html`.
 
 - **2026-11-29 · agent (Piazza check):** Read every post in the Piazza `assignment2` folder and the announcements. Staff answers: one video for the whole group (@260); speaking can be delegated (@261); the Gradescope submission is the only and final one, and peer grading is a separate Gradescope assignment afterwards (@252); 25 marks are the median of the peer graders, 4 marks for submitting our own peer reports (@250); each of us will probably review 4 submissions (@242), due around early exam week (@236); AI voiceover is allowed but discouraged because peers score it lower (@248); camera is optional, notebook walkthroughs are fine but most groups use slides, and heavy AI use is unlikely to get top marks (@245); presentations are pre-recorded (@131); user-data classification and non-course main models are allowed (@235, @266). None of this changes the plan. **Still open:** how a team submits on Gradescope (@265, no staff answer; check the Assignment 2 page and add the teammate as a group member) and the exact due time (assumption A1). Two unanswered questions match choices we already made: how much code to walk through in the video (@270) and whether related work needs notebook markdown (@269; our Section 5 has it). Example projects from last year: https://cseweb.ucsd.edu/classes/fa25/cse258-a/a2/ (@263, student answer).
 

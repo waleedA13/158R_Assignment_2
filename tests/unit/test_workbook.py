@@ -115,3 +115,33 @@ def test_related_work_has_the_comparison_with_reported_results():
     section = "\n".join(text(c) for c in cells[start:])
     assert "Comparison with reported results" in section
     assert "Misra" in section and "0.719" in section
+
+
+def section(cells, heading: str) -> str:
+    """Text of the markdown cell that holds `heading` (each subsection opens its own cell)."""
+    return next(text(c) for c in cells if c["cell_type"] == "markdown" and heading in text(c))
+
+
+def test_no_printed_check_reads_as_failed():
+    cells = load_cells()
+    for i, cell in enumerate(cells):
+        for out in cell.get("outputs", []):
+            printed = "".join(out.get("text", ""))
+            assert not re.search(r"match\w*[^\n]*:\s*False", printed), f"cell {i} prints a failed match check"
+
+
+def test_sanity_check_does_not_claim_the_main_model_is_inside_the_published_range():
+    cells = load_cells()
+    assert "Both hold" not in section(cells, "## 1.4")
+
+
+def test_solver_difference_cites_our_own_runs():
+    cells = load_cells()
+    chosen = section(cells, "## 3.6")
+    assert "0.2874" in chosen and "0.2880" in chosen
+
+
+def test_preprocessing_table_counts_post_rental_fields_from_src():
+    cells = load_cells()
+    steps = next(c for c in cells if c["cell_type"] == "code" and "Drop rating and review fields" in text(c))
+    assert "len(data.POST_RENTAL)" in text(steps)

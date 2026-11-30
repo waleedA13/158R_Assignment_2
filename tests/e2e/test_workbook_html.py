@@ -5,6 +5,8 @@ Skips until workbook.ipynb exists (I-16). From then on it executes the notebook
 the HTML. If a committed workbook.html exists, that file is checked too.
 """
 
+import html
+import json
 import os
 import re
 import subprocess
@@ -43,6 +45,19 @@ def test_workbook_executes_and_exports(tmp_path):
 @pytest.mark.skipif(not COMMITTED_HTML.exists(), reason="workbook.html not exported yet (I-17)")
 def test_committed_workbook_html():
     check_html(COMMITTED_HTML.read_text(encoding="utf-8"))
+
+
+@pytest.mark.skipif(not COMMITTED_HTML.exists(), reason="workbook.html not exported yet (I-17)")
+def test_committed_html_matches_committed_notebook():
+    """workbook.html must come from the committed workbook.ipynb: every printed line appears in it."""
+    page = html.unescape(re.sub(r"<[^>]+>", "", COMMITTED_HTML.read_text(encoding="utf-8")))
+    cells = json.loads(NOTEBOOK.read_text(encoding="utf-8"))["cells"]
+    for i, cell in enumerate(cells):
+        for out in cell.get("outputs", []):
+            if out["output_type"] != "stream":
+                continue
+            for line in "".join(out["text"]).splitlines():
+                assert line.strip() in page, f"cell {i} prints {line.strip()!r}, not in workbook.html"
 
 
 def test_check_html_rejects_a_bad_export():
