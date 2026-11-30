@@ -88,8 +88,8 @@ Aditya can start I-14 (related work) and I-05 (task framing) right after I-03 is
 | 2 | I-14 | Related-work research notes with citations | P0 | agent-ok | I-03 | done |
 | 6 | I-15 | Compare our results to reported results | P0 | agent-ok | I-12, I-14 | done |
 | 7 | I-16 | Assemble and narrate `workbook.ipynb` | P0 | agent-ok | I-05 to I-15 | done |
-| 8 | I-17 | Execute + export `workbook.html` | P0 | agent-ok | I-16 | review |
-| 2 | I-18 | Local submission checker script | P1 | agent-ok | I-01 | ready |
+| 8 | I-17 | Execute + export `workbook.html` | P0 | agent-ok | I-16 | done |
+| 2 | I-18 | Local submission checker script | P1 | agent-ok | I-01 | done |
 | 3 | I-19 | Build slide deck (human-written wording) | P0 | human | I-05 (start), I-17 (final numbers) | ready |
 | 9 | I-20 | Record and edit ~20-min MP4 video | P0 | human | I-17, I-19 | blocked |
 | 10 | I-21 | Upload video, write `video_url.txt`, submit | P0 | human | I-17, I-18, I-20 | blocked |
@@ -543,12 +543,12 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-17 · Execute + export `workbook.html`
-**Labels:** `type:submission` `area:notebook` `P0` `status:review` `owner:agent-ok` `Order 8` `Waleed`
+**Labels:** `type:submission` `area:notebook` `P0` `status:done` `owner:agent-ok` `Order 8` `Waleed`
 **Context & Scope:** `scripts/export.sh`: execute, then `jupyter nbconvert --to html workbook.ipynb`.
 **Acceptance Criteria:**
 - [x] `workbook.html` starts with `<!DOCTYPE html>`
 - [x] Opens in a browser with all plots visible
-- [ ] Committed to `main`
+- [x] Committed to `main`
 **Dependencies:** I-16
 
 **Agent prompt** (paste into your coding agent):
@@ -567,10 +567,10 @@ Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated 
 ```
 
 ### I-18 · Local submission checker script
-**Labels:** `type:setup` `area:infra` `P1` `status:ready` `owner:agent-ok` `Order 2` `Waleed`
+**Labels:** `type:setup` `area:infra` `P1` `status:done` `owner:agent-ok` `Order 2` `Waleed`
 **Context & Scope:** `scripts/check_submission.py`, replicating the spec's autograder: both files exist; HTML prefix check; Drive file ID parsing, download >1 MB, `video/mp4` MIME via `python-magic` (YouTube links skip the download checks).
 **Acceptance Criteria:**
-- [ ] Passes on a known-good HTML file and MP4 Drive link
+- [ ] Passes on a known-good HTML file and MP4 Drive link (HTML half verified 11-30; the MP4 half moved to I-21's first box)
 - [x] Fails with a clear message on: renamed `.ipynb`, a link without a file ID, a non-MP4 file
 - [x] Usage documented in README
 **Dependencies:** I-01
