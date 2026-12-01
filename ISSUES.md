@@ -64,7 +64,7 @@ Every section needs all three spec parts (context, discussion, code), or graders
 |---|---|---|---|
 | Waleed | `waleedA13` | dataset decision, setup, CI, split, EDA, preprocessing, notebook assembly, submission; writes and presents the intro, S1 and S2 slides | I-01, I-02, I-03, I-04, I-06, I-07, I-16, I-17, I-18, I-21, I-23 |
 | Aditya | `AdityaJadhav17` | task framing, all models, evaluation, related work; owns the slide deck and records and edits the video; presents S3 to S5 | I-05, I-08, I-09, I-10, I-11, I-12, I-13, I-14, I-15, I-19, I-20 |
-| Both | Waleed + Aditya | peer grading (each person) | I-22 |
+| Both | Waleed + Aditya | peer grading (each person); speaker notes for their own slides | I-22, I-24 |
 
 Aditya can start I-14 (related work) and I-05 (task framing) right after I-03 is decided, while Waleed builds the split (I-04).
 
@@ -95,6 +95,7 @@ Aditya can start I-14 (related work) and I-05 (task framing) right after I-03 is
 | 10 | I-21 | Upload video, write `video_url.txt`, submit | P0 | human | I-17, I-18, I-20 | blocked |
 | 11 | I-22 | Complete peer grading (each member) | P0 | human | I-21 + instructor release | blocked |
 | 2 | I-23 | Set up CI pipeline (format, lint, audit, tests) | P0 | agent-ok | I-01 | done |
+| 3 | I-24 | Write speaker notes for the 16-slide deck | P0 | human | I-19 | ready |
 
 ---
 
@@ -720,4 +721,27 @@ Steps:
 Verify: bash scripts/check.sh passes locally and the CI run on the PR is green.
 
 Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated entry to HANDOFF.md section 5 (what you did, what is left, exact next step), push, and open a PR titled "[I-23] Set up CI pipeline (format, lint, audit, tests)" for Aditya to review. Do not mark anything done that you did not verify.
+```
+
+### I-24 · Write speaker notes for the 16-slide deck
+**Labels:** `type:presentation` `area:video` `P0` `status:ready` `owner:human` `Order 3` `Waleed` `Aditya`
+**Context & Scope:** The slide deck for I-19 is trimmed to 16 slides and lives in Google Slides: https://docs.google.com/presentation/d/1iu_PXfJUn3e5yhSL-iKwBxA_ATigHGD6MeXj9go9VKI/edit?usp=sharing . Each slide carries a "Presenter" tag and speaker notes that list the numbers and workbook sections it covers. The notes start with "TODO (presenter)": each presenter writes the talking points in their own words. Split follows I-19: Waleed presents slides 1 to 7 (title, task, metrics and baselines, label imbalance, customers rent once, size and occasion, split and preprocessing); Aditya presents slides 8 to 16 (models, three approaches, tuning, test results, ROC and confusion matrix, where the model works, related work, comparison, takeaways).
+**Acceptance Criteria:**
+- [ ] Waleed writes speaker notes for slides 1 to 7
+- [ ] Aditya writes speaker notes for slides 8 to 16
+- [ ] Every number on a slide matches `workbook.html`
+- [ ] "Presenter" tags removed before recording
+- [ ] One timed read-through comes in under 22 minutes, notebook walkthrough included
+**Dependencies:** I-19
+
+**Agent prompt** (paste into your coding agent):
+```text
+Read AGENTS.md and HANDOFF.md first, then this issue (I-24) in ISSUES.md. Follow their rules exactly.
+Branch: i24-deck-notes from up-to-date main. Commit messages: "[I-24] ...".
+
+This is human-only work (owner:human). The agent may only help with the checks below. It must not write slide text, narration, or reviews.
+Helper prompt for the agent (checks only):
+"Export the deck text, then list any number on a slide or in the speaker notes that does not match workbook.html, with the slide number and the notebook section. Do not write or rewrite any slide text or notes."
+
+Before you stop: tick the acceptance criteria you met in ISSUES.md, add a dated entry to HANDOFF.md section 5 (what you did, what is left, exact next step), push, and open a PR titled "[I-24] Write speaker notes for the 16-slide deck" for the other person to review. Do not mark anything done that you did not verify.
 ```
