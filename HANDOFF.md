@@ -3,7 +3,7 @@
 > Single source of truth for every collaborator and every AI agent. Read this first; update it last (see §6).
 > Issue details live in [`ISSUES.md`](ISSUES.md).
 
-_Last updated: 2026-11-30 (I-17 export in review) · Repo state: `main` at `f2e45cf` (I-16 merged); `workbook.ipynb` and `workbook.html` on `i17-export`._
+_Last updated: 2026-11-30 (I-17 merged, I-18 closed) · Repo state: `main` at `673da2e`; `workbook.html` committed._
 
 ---
 
@@ -110,13 +110,14 @@ python scripts/check_submission.py      # local autograder (after I-18)
 
 | State | Issues |
 |---|---|
-| ✅ Done | I-01 to I-16, I-23 |
-| 🔄 In review | **I-17** export `workbook.html` (Aditya reviews) |
-| 🟢 Ready now | **I-19** slides (#41, Aditya and Waleed) · **I-18** submission checker (#40, Waleed) |
-| ⏳ Blocked | I-20 video (on I-17, I-19) · I-21 upload and submit (on I-17, I-18, I-20) · I-22 peer grading (on I-21) |
-| 🧱 Critical path | I-17 → I-19 → I-20 → I-21 |
+| ✅ Done | I-01 to I-18, I-23 |
+| 🟢 Ready now | **I-19** slides (#41, Aditya and Waleed) |
+| ⏳ Blocked | I-20 video (on I-19) · I-21 upload and submit (on I-20) · I-22 peer grading (on I-21) |
+| 🧱 Critical path | I-19 → I-20 → I-21 |
 
 ## 5. Session Log & Open Notes (append newest on top)
+
+- **2026-11-30 · agent (I-17 merged, I-18 closed):** #67 squash-merged as `673da2e`; I-17 closed. I-18's checker was already on `main` from #58. Rerun on `673da2e`: the real `workbook.html` with a YouTube link passes (exit 0); a renamed `workbook.ipynb` fails with "is not a html file"; a Drive link without an ID fails with "Couldn't determine the Google Drive file ID"; its 19 unit tests pass. I-18 is closed; its last criterion (pass on a real MP4 Drive link) moves to I-21's first box, which runs the same script on the uploaded video. Next: I-19 slides, then I-20 video, then I-21.
 
 - **2026-11-30 · agent (I-17):** On `i17-export`, test-first (failing tests committed alone as `3667aaa`). New `scripts/export.sh`: executes a notebook in place on a fresh kernel (default `workbook.ipynb`, `DATA_DIR=data/raw`), then `jupyter nbconvert --to html` next to it; it stops at the first error, so a failing cell leaves no HTML. `workbook.html` (1.0 MB, starts with `<!DOCTYPE html>`, 8 plots) is committed from one full-data run (2654 s). Opened in a browser: all 8 images load and the five section headings show. **Aditya's four review notes on #66 are fixed here:** (1) 1.4 now says the course model lands next to the published 0.61 and the main model above 0.719. (2) 3.5 no longer prints `matches models.BEST_PARAMS: False`; it prints `LatentFactorFit grid best matches models.BEST_PARAMS: True` and a second line with the logistic regression grid best (C=10, balanced, 0.6189), the stored setting (C=0.01, balanced, 0.6188) and the gap (0.0001). (3) 3.6 cites our own cross-machine evidence from I-09 (0.2880 against 0.2874, same pinned versions) instead of a general claim. (4) The 2.3 table counts the dropped fields with `len(data.POST_RENTAL)`. All validation and test numbers match the I-16 run; only training seconds changed, so the 3.4 text now says K=4 takes about five times as long as K=0 (305.8 s against 57.0 s in this run). After the run, that one markdown fix was made and the HTML regenerated from the executed notebook with `jupyter nbconvert --to html workbook.ipynb` (no re-execution). New tests: `export.sh` on a two-cell notebook (writes HTML; fails and writes none on a cell error), the committed HTML contains every printed line of the committed notebook, and one check per review note. `bash scripts/check.sh` passes; the committed-HTML e2e test now runs instead of skipping. Not met: "committed to `main`" waits for the merge. Next: Aditya reviews the PR; after merge, I-19 takes final numbers from `workbook.html`.
 
