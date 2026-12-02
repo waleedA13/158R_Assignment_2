@@ -193,6 +193,23 @@ def test_latent_warns_and_flags_when_it_stops_at_max_iter():
     assert m.converged_ is False and m.n_iter_ == 1
 
 
+@pytest.mark.parametrize("K", [0, 2])
+def test_latent_gradient_matches_finite_differences(monkeypatch, K):
+    """The exact gradient L-BFGS is given matches central finite differences of the same loss."""
+    captured, real_minimize = {}, models.minimize
+
+    def spy(fun, x0, **kwargs):
+        captured["fun"], captured["size"] = fun, x0.size
+        return real_minimize(fun, x0, **kwargs)
+
+    monkeypatch.setattr(models, "minimize", spy)
+    models.LatentFactorFit(K=K, lam=5.0, class_weight="balanced").fit(by_item(60))
+    loss, theta = captured["fun"], np.random.default_rng(1).normal(0, 0.3, captured["size"])
+    eps, steps = 1e-6, np.eye(theta.size)
+    numeric = np.array([(loss(theta + eps * e)[0] - loss(theta - eps * e)[0]) / (2 * eps) for e in steps])
+    np.testing.assert_allclose(loss(theta)[1], numeric, rtol=1e-4, atol=1e-5)
+
+
 # BEST_PARAMS (I-11): the tuned settings I-12 imports
 def test_best_params_names_real_model_classes_and_constructs_them():
     assert set(models.BEST_PARAMS) == {"LogisticRegression", "LatentFactorFit"}
