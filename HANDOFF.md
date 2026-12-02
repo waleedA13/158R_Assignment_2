@@ -3,7 +3,7 @@
 > Single source of truth for every collaborator and every AI agent. Read this first; update it last (see §6).
 > Issue details live in [`ISSUES.md`](ISSUES.md).
 
-_Last updated: 2026-11-30 (I-17 merged, I-18 closed) · Repo state: `main` at `673da2e`; `workbook.html` committed._
+_Last updated: 2026-12-02 (gradient test added) · Repo state: `main` at `fc0f52e`; `workbook.html` committed._
 
 ---
 
@@ -116,6 +116,8 @@ python scripts/check_submission.py      # local autograder (after I-18)
 | 🧱 Critical path | I-19 → I-20 → I-21 |
 
 ## 5. Session Log & Open Notes (append newest on top)
+
+- **2026-12-02 · agent (gradient test):** Checking the speaker notes against the repo found that workbook Section 3.3 and slide 8 say the `LatentFactorFit` gradient is "checked against finite differences in the unit tests", but no such test existed (I-10 only ran the check once, error 2e-5). Added `test_latent_gradient_matches_finite_differences` to `tests/unit/test_models.py` for K=0 and K=2: it captures the objective `fit()` passes to `scipy.optimize.minimize` and compares its exact gradient with central differences (eps 1e-6, rtol 1e-4) at a random point. No change to `src/` or the workbook, so the claim is now true as written. Verified it can fail: dropping the user-bias penalty from the gradient fails both cases, and scaling the interaction gradient by 0.9 fails K=2 (K=0 has no interaction term and still passes). `bash scripts/check.sh` passes.
 
 - **2026-11-30 · agent (I-17 merged, I-18 closed):** #67 squash-merged as `673da2e`; I-17 closed. I-18's checker was already on `main` from #58. Rerun on `673da2e`: the real `workbook.html` with a YouTube link passes (exit 0); a renamed `workbook.ipynb` fails with "is not a html file"; a Drive link without an ID fails with "Couldn't determine the Google Drive file ID"; its 19 unit tests pass. I-18 is closed; its last criterion (pass on a real MP4 Drive link) moves to I-21's first box, which runs the same script on the uploaded video. Next: I-19 slides, then I-20 video, then I-21.
 
